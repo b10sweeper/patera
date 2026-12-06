@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #f5f3ef;
+      --card: #eceae6;
+      --ink: #1a1a2e;
+      --muted: #9499a3;
+      --cat: #5b78b8;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      padding: 56px clamp(20px, 5vw, 60px);
+    }
+
+    header { margin-bottom: 44px; }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .subtitle { color: var(--muted); font-size: 0.95rem; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #ccc9c3;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .filter-btn:hover:not(.active) { border-color: var(--ink); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .card-visual {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    /* Swap the SVG for a real image mockup by replacing the <svg> with:
+       <img class="tshirt-img" src="designs/my-design.png" alt="Design name"> */
+    .tshirt-img {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .tshirt-svg { width: 100%; max-width: 220px; }
+
+    .card-info {
+      padding: 14px 18px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .card-title { font-weight: 600; font-size: 0.9rem; }
+
+    .card-meta { font-size: 0.78rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+    .card-meta .cat { color: var(--cat); }
+
+    .card[hidden] { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Patera</h1>
+  <p class="subtitle">Original t-shirt designs. 9 pieces and counting.</p>
+</header>
+
+<div class="filters" role="group" aria-label="Filter by category">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="typography">Typography</button>
+  <button class="filter-btn" data-filter="illustration">Illustration</button>
+  <button class="filter-btn" data-filter="abstract">Abstract</button>
+</div>
+
+<main class="grid">
+
+  <!-- =====================================================
+    To add a real design mockup, replace the <svg class="tshirt-svg"> inside
+    .card-visual with: <img class="tshirt-img" src="designs/name.png" alt="...">
+    Set data-category to: typography | illustration | abstract
+  ====================================================== -->
+
+  <article class="card" data-category="illustration">
+    <div class="card-visual">
+      <svg class="tshirt-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 24 Q100 40 120 24 L161 39 L191 90 L163 102 L163 198 L37 198 L37 102 L9 90 L39 39 Z"
+          fill="#efede9" stroke="#cdc9c3" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Sunrise -->
+        <line x1="72" y1="152" x2="128" y2="152" stroke="#2a2a2a" stroke-width="2.5" stroke-linecap="round"/>
+        <clipPath id="c1"><rect x="72" y="122" width="56" height="30"/></clipPath>
+        <circle cx="100" cy="152" r="22" fill="#e35c20" clip-path="url(#c1)"/>
+        <line x1="72" y1="137" x2="128" y2="137" stroke="#efede9" stroke-width="3.5"/>
+        <line x1="72" y1="145" x2="128" y2="145" stroke="#efede9" stroke-width="3.5"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <span class="card-title">Slow Sunrise</span>
+      <span class="card-meta"><span class="cat">Illustration</span> · 2026</span>
+    </div>
+  </article>
+
+  <article class="card" data-category="typography">
+    <div class="card-visual">
+      <svg class="tshirt-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 24 Q100 40 120 24 L161 39 L191 90 L163 102 L163 198 L37 198 L37 102 L9 90 L39 39 Z"
+          fill="#1d2235" stroke="#2a3045" stroke-width="1.5" stroke-linejoin="round"/>
+        <text x="100" y="134" text-anchor="middle"
+          font-family="'Playfair Display', Georgia, serif" font-style="italic"
+          font-size="24" fill="#f0c040">hello</text>
+        <text x="100" y="154" text-anchor="middle"
+          font-family="'Inter', system-ui, sans-serif"
+          font-size="10.5" font-weight="600" letter-spacing="3.5" fill="#ffffff">AGAIN</text>
+      </svg>
+    </div>
+    <div class="card-info">
+      <span class="card-title">Hello Again</span>
+      <span class="card-meta"><span class="cat">Typography</span> · 2026</span>
+    </div>
+  </article>
+
+  <article class="card" data-category="abstract">
+    <div class="card-visual">
+      <svg class="tshirt-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 24 Q100 40 120 24 L161 39 L191 90 L163 102 L163 198 L37 198 L37 102 L9 90 L39 39 Z"
+          fill="#f8f8f8" stroke="#d4d4d4" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Grid -->
+        <rect x="77" y="110" width="20" height="20" rx="2.5" fill="#3b6fd4"/>
+        <rect x="103" y="110" width="20" height="20" rx="2.5" fill="#3b6fd4"/>
+        <rect x="77" y="135" width="20" height="20" rx="2.5" fill="#8aaee0"/>
+        <rect x="103" y="135" width="20" height="20" rx="2.5" fill="#3b6fd4"/>
+        <rect x="77" y="160" width="20" height="20" rx="2.5" fill="#8aaee0"/>
+        <rect x="103" y="160" width="20" height="20" rx="2.5" fill="#8aaee0"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <span class="card-title">Quiet Grid</span>
+      <span class="card-meta"><span class="cat">Abstract</span> · 2025</span>
+    </div>
+  </article>
+
+  <article class="card" data-category="illustration">
+    <div class="card-visual">
+      <svg class="tshirt-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 24 Q100 40 120 24 L161 39 L191 90 L163 102 L163 198 L37 198 L37 102 L9 90 L39 39 Z"
+          fill="#efede9" stroke="#cdc9c3" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Pine tree -->
+        <polygon points="100,112 83,148 117,148" fill="#2d5a27"/>
+        <polygon points="100,126 80,166 120,166" fill="#2d5a27"/>
+        <rect x="95" y="166" width="10" height="14" rx="1" fill="#6b4226"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <span class="card-title">Still Forest</span>
+      <span class="card-meta"><span class="cat">Illustration</span> · 2025</span>
+    </div>
+  </article>
+
+  <article class="card" data-category="typography">
+    <div class="card-visual">
+      <svg class="tshirt-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 24 Q100 40 120 24 L161 39 L191 90 L163 102 L163 198 L37 198 L37 102 L9 90 L39 39 Z"
+          fill="#efede9" stroke="#cdc9c3" stroke-width="1.5" stroke-linejoin="round"/>
+        <text x="100" y="130" text-anchor="middle"
+          font-family="Georgia, serif" font-size="12.5" letter-spacing="2" fill="#2a2a2a">STAY</text>
+        <text x="100" y="150" text-anchor="middle"
+          font-family="Georgia, serif" font-size="12.5" letter-spacing="2" fill="#2a2a2a">CURIOUS</text>
+        <line x1="76" y1="158" x2="124" y2="158" stroke="#2a2a2a" stroke-width="0.8" opacity="0.3"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <span class="card-title">Stay Curious</span>
+      <span class="card-meta"><span class="cat">Typography</span> · 2025</span>
+    </div>
+  </article>
+
+  <article class="card" data-category="abstract">
+    <div class="card-visual">
+      <svg class="tshirt-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 24 Q100 40 120 24 L161 39 L191 90 L163 102 L163 198 L37 198 L37 102 L9 90 L39 39 Z"
+          fill="#1d2235" stroke="#2a3045" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Concentric circles -->
+        <circle cx="100" cy="140" r="26" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <circle cx="100" cy="140" r="16" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <circle cx="100" cy="140" r="6" fill="#ffffff" opacity="0.8"/>
+        <line x1="74" y1="140" x2="126" y2="140" stroke="#ffffff" stroke-width="0.8" opacity="0.2"/>
+        <line x1="100" y1="114" x2="100" y2="166" stroke="#ffffff" stroke-width="0.8" opacity="0.2"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <span class="card-title">Orbit</span>
+      <span class="card-meta"><span class="cat">Abstract</span> · 2025</span>
+    </div>
+  </article>
+
+  <article class="card" data-category="illustration">
+    <div class="card-visual">
+      <svg class="tshirt-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 24 Q100 40 120 24 L161 39 L191 90 L163 102 L163 198 L37 198 L37 102 L9 90 L39 39 Z"
+          fill="#efede9" stroke="#cdc9c3" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Wave -->
+        <path d="M72 142 Q82 128 92 142 Q102 156 112 142 Q122 128 128 142"
+          stroke="#2a2a2a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M72 155 Q82 141 92 155 Q102 169 112 155 Q122 141 128 155"
+          stroke="#2a2a2a" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <span class="card-title">Low Tide</span>
+      <span class="card-meta"><span class="cat">Illustration</span> · 2024</span>
+    </div>
+  </article>
+
+  <article class="card" data-category="abstract">
+    <div class="card-visual">
+      <svg class="tshirt-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 24 Q100 40 120 24 L161 39 L191 90 L163 102 L163 198 L37 198 L37 102 L9 90 L39 39 Z"
+          fill="#efede9" stroke="#cdc9c3" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Diagonal stripes -->
+        <clipPath id="c2">
+          <path d="M80 24 Q100 40 120 24 L161 39 L191 90 L163 102 L163 198 L37 198 L37 102 L9 90 L39 39 Z"/>
+        </clipPath>
+        <g clip-path="url(#c2)">
+          <line x1="68" y1="110" x2="108" y2="198" stroke="#2a2a2a" stroke-width="8" opacity="0.08"/>
+          <line x1="84" y1="110" x2="124" y2="198" stroke="#2a2a2a" stroke-width="8" opacity="0.08"/>
+          <line x1="100" y1="110" x2="140" y2="198" stroke="#2a2a2a" stroke-width="8" opacity="0.08"/>
+          <line x1="116" y1="110" x2="156" y2="198" stroke="#2a2a2a" stroke-width="8" opacity="0.08"/>
+        </g>
+        <text x="100" y="148" text-anchor="middle"
+          font-family="Georgia, serif" font-size="13" letter-spacing="1.5" fill="#2a2a2a">DRIFT</text>
+      </svg>
+    </div>
+    <div class="card-info">
+      <span class="card-title">Drift</span>
+      <span class="card-meta"><span class="cat">Abstract</span> · 2024</span>
+    </div>
+  </article>
+
+  <article class="card" data-category="typography">
+    <div class="card-visual">
+      <svg class="tshirt-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 24 Q100 40 120 24 L161 39 L191 90 L163 102 L163 198 L37 198 L37 102 L9 90 L39 39 Z"
+          fill="#1d2235" stroke="#2a3045" stroke-width="1.5" stroke-linejoin="round"/>
+        <text x="100" y="136" text-anchor="middle"
+          font-family="Georgia, serif" font-size="28" font-weight="700" fill="#ffffff" opacity="0.9">NO</text>
+        <text x="100" y="162" text-anchor="middle"
+          font-family="Georgia, serif" font-size="28" font-weight="700" fill="#ffffff" opacity="0.9">RUSH</text>
+      </svg>
+    </div>
+    <div class="card-info">
+      <span class="card-title">No Rush</span>
+      <span class="card-meta"><span class="cat">Typography</span> · 2024</span>
+    </div>
+  </article>
+
+</main>
+
+<script>
+  const btns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.card');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        card.hidden = f !== 'all' && card.dataset.category !== f;
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
