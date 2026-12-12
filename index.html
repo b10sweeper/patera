@@ -223,12 +223,13 @@
 </header>
 
 <div class="filters" role="group" aria-label="Filter by design">
-  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn active" data-filter="featured">Featured</button>
   <button class="filter-btn" data-filter="giant-slayer">Giant Slayer</button>
   <button class="filter-btn" data-filter="humble-king">Humble King</button>
   <button class="filter-btn" data-filter="iron-sharpens-iron">Iron Sharpens Iron</button>
   <button class="filter-btn" data-filter="love-your-haters">Love Your Haters</button>
   <button class="filter-btn" data-filter="one-nation-under-god">One Nation Under God</button>
+  <button class="filter-btn" data-filter="all">All</button>
 </div>
 
 <main class="grid">
@@ -239,10 +240,11 @@
       - data-thumb, src -> the 300x375 image
       - data-title / data-label / alt / card text
       - data-category   -> must match a filter button's data-filter value
+      - data-featured   -> add to show it under "Featured" (one per design); cards without it also need the hidden attribute
     Images live in assets/images/ as Name-colour-background-300x375.webp and ...-1200x1500.webp
   ====================================================== -->
 
-  <article class="card" data-category="giant-slayer">
+  <article class="card" data-category="giant-slayer" data-featured>
     <a class="card-visual" href="assets/images/GiantSlayer-coral-sage-1200x1500.webp" data-thumb="assets/images/GiantSlayer-coral-sage-300x375.webp" data-title="Giant Slayer" data-label="Coral" aria-label="View Giant Slayer (Coral) larger">
       <img src="assets/images/GiantSlayer-coral-sage-300x375.webp" width="300" height="375" alt="Giant Slayer t-shirt design, Coral colorway" loading="lazy">
     </a>
@@ -252,7 +254,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="giant-slayer">
+  <article class="card" data-category="giant-slayer" hidden>
     <a class="card-visual" href="assets/images/GiantSlayer-gray-butter-1200x1500.webp" data-thumb="assets/images/GiantSlayer-gray-butter-300x375.webp" data-title="Giant Slayer" data-label="Gray" aria-label="View Giant Slayer (Gray) larger">
       <img src="assets/images/GiantSlayer-gray-butter-300x375.webp" width="300" height="375" alt="Giant Slayer t-shirt design, Gray colorway" loading="lazy">
     </a>
@@ -262,7 +264,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="giant-slayer">
+  <article class="card" data-category="giant-slayer" hidden>
     <a class="card-visual" href="assets/images/GiantSlayer-rose-cream-1200x1500.webp" data-thumb="assets/images/GiantSlayer-rose-cream-300x375.webp" data-title="Giant Slayer" data-label="Rose" aria-label="View Giant Slayer (Rose) larger">
       <img src="assets/images/GiantSlayer-rose-cream-300x375.webp" width="300" height="375" alt="Giant Slayer t-shirt design, Rose colorway" loading="lazy">
     </a>
@@ -272,7 +274,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="giant-slayer">
+  <article class="card" data-category="giant-slayer" hidden>
     <a class="card-visual" href="assets/images/GiantSlayer-slate-peach-1200x1500.webp" data-thumb="assets/images/GiantSlayer-slate-peach-300x375.webp" data-title="Giant Slayer" data-label="Slate" aria-label="View Giant Slayer (Slate) larger">
       <img src="assets/images/GiantSlayer-slate-peach-300x375.webp" width="300" height="375" alt="Giant Slayer t-shirt design, Slate colorway" loading="lazy">
     </a>
@@ -282,7 +284,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="humble-king">
+  <article class="card" data-category="humble-king" data-featured>
     <a class="card-visual" href="assets/images/HumbleKing-blue-peach-1200x1500.webp" data-thumb="assets/images/HumbleKing-blue-peach-300x375.webp" data-title="Humble King" data-label="Blue" aria-label="View Humble King (Blue) larger">
       <img src="assets/images/HumbleKing-blue-peach-300x375.webp" width="300" height="375" alt="Humble King t-shirt design, Blue colorway" loading="lazy">
     </a>
@@ -292,7 +294,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="humble-king">
+  <article class="card" data-category="humble-king" hidden>
     <a class="card-visual" href="assets/images/HumbleKing-gray-butter-1200x1500.webp" data-thumb="assets/images/HumbleKing-gray-butter-300x375.webp" data-title="Humble King" data-label="Gray" aria-label="View Humble King (Gray) larger">
       <img src="assets/images/HumbleKing-gray-butter-300x375.webp" width="300" height="375" alt="Humble King t-shirt design, Gray colorway" loading="lazy">
     </a>
@@ -302,7 +304,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="humble-king">
+  <article class="card" data-category="humble-king" hidden>
     <a class="card-visual" href="assets/images/HumbleKing-blush-teal-1200x1500.webp" data-thumb="assets/images/HumbleKing-blush-teal-300x375.webp" data-title="Humble King" data-label="Blush" aria-label="View Humble King (Blush) larger">
       <img src="assets/images/HumbleKing-blush-teal-300x375.webp" width="300" height="375" alt="Humble King t-shirt design, Blush colorway" loading="lazy">
     </a>
@@ -312,7 +314,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="iron-sharpens-iron">
+  <article class="card" data-category="iron-sharpens-iron" hidden>
     <a class="card-visual" href="assets/images/IronSharpensIron-mauve-sage-1200x1500.webp" data-thumb="assets/images/IronSharpensIron-mauve-sage-300x375.webp" data-title="Iron Sharpens Iron" data-label="Mauve" aria-label="View Iron Sharpens Iron (Mauve) larger">
       <img src="assets/images/IronSharpensIron-mauve-sage-300x375.webp" width="300" height="375" alt="Iron Sharpens Iron t-shirt design, Mauve colorway" loading="lazy">
     </a>
@@ -322,7 +324,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="iron-sharpens-iron">
+  <article class="card" data-category="iron-sharpens-iron" hidden>
     <a class="card-visual" href="assets/images/IronSharpensIron-gray-gold-1200x1500.webp" data-thumb="assets/images/IronSharpensIron-gray-gold-300x375.webp" data-title="Iron Sharpens Iron" data-label="Gray" aria-label="View Iron Sharpens Iron (Gray) larger">
       <img src="assets/images/IronSharpensIron-gray-gold-300x375.webp" width="300" height="375" alt="Iron Sharpens Iron t-shirt design, Gray colorway" loading="lazy">
     </a>
@@ -332,7 +334,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="iron-sharpens-iron">
+  <article class="card" data-category="iron-sharpens-iron" data-featured>
     <a class="card-visual" href="assets/images/IronSharpensIron-black-tan-1200x1500.webp" data-thumb="assets/images/IronSharpensIron-black-tan-300x375.webp" data-title="Iron Sharpens Iron" data-label="Black" aria-label="View Iron Sharpens Iron (Black) larger">
       <img src="assets/images/IronSharpensIron-black-tan-300x375.webp" width="300" height="375" alt="Iron Sharpens Iron t-shirt design, Black colorway" loading="lazy">
     </a>
@@ -342,7 +344,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="love-your-haters">
+  <article class="card" data-category="love-your-haters" hidden>
     <a class="card-visual" href="assets/images/LoveYourHaters-Mint-pink-1200x1500.webp" data-thumb="assets/images/LoveYourHaters-Mint-pink-300x375.webp" data-title="Love Your Haters" data-label="Mint" aria-label="View Love Your Haters (Mint) larger">
       <img src="assets/images/LoveYourHaters-Mint-pink-300x375.webp" width="300" height="375" alt="Love Your Haters t-shirt design, Mint colorway" loading="lazy">
     </a>
@@ -352,7 +354,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="love-your-haters">
+  <article class="card" data-category="love-your-haters" hidden>
     <a class="card-visual" href="assets/images/LoveYourHaters-RedAlt-butter-1200x1500.webp" data-thumb="assets/images/LoveYourHaters-RedAlt-butter-300x375.webp" data-title="Love Your Haters" data-label="Red Alt" aria-label="View Love Your Haters (Red Alt) larger">
       <img src="assets/images/LoveYourHaters-RedAlt-butter-300x375.webp" width="300" height="375" alt="Love Your Haters t-shirt design, Red Alt colorway" loading="lazy">
     </a>
@@ -362,7 +364,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="love-your-haters">
+  <article class="card" data-category="love-your-haters" hidden>
     <a class="card-visual" href="assets/images/LoveYourHaters-IceBlue-coral-1200x1500.webp" data-thumb="assets/images/LoveYourHaters-IceBlue-coral-300x375.webp" data-title="Love Your Haters" data-label="Ice Blue" aria-label="View Love Your Haters (Ice Blue) larger">
       <img src="assets/images/LoveYourHaters-IceBlue-coral-300x375.webp" width="300" height="375" alt="Love Your Haters t-shirt design, Ice Blue colorway" loading="lazy">
     </a>
@@ -372,7 +374,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="love-your-haters">
+  <article class="card" data-category="love-your-haters" hidden>
     <a class="card-visual" href="assets/images/LoveYourHaters-Raspberry-sage-1200x1500.webp" data-thumb="assets/images/LoveYourHaters-Raspberry-sage-300x375.webp" data-title="Love Your Haters" data-label="Raspberry" aria-label="View Love Your Haters (Raspberry) larger">
       <img src="assets/images/LoveYourHaters-Raspberry-sage-300x375.webp" width="300" height="375" alt="Love Your Haters t-shirt design, Raspberry colorway" loading="lazy">
     </a>
@@ -382,7 +384,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="love-your-haters">
+  <article class="card" data-category="love-your-haters" hidden>
     <a class="card-visual" href="assets/images/LoveYourHaters-Red-aqua-1200x1500.webp" data-thumb="assets/images/LoveYourHaters-Red-aqua-300x375.webp" data-title="Love Your Haters" data-label="Red" aria-label="View Love Your Haters (Red) larger">
       <img src="assets/images/LoveYourHaters-Red-aqua-300x375.webp" width="300" height="375" alt="Love Your Haters t-shirt design, Red colorway" loading="lazy">
     </a>
@@ -392,7 +394,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="love-your-haters">
+  <article class="card" data-category="love-your-haters" data-featured>
     <a class="card-visual" href="assets/images/LoveYourHaters-Navy-peach-1200x1500.webp" data-thumb="assets/images/LoveYourHaters-Navy-peach-300x375.webp" data-title="Love Your Haters" data-label="Navy" aria-label="View Love Your Haters (Navy) larger">
       <img src="assets/images/LoveYourHaters-Navy-peach-300x375.webp" width="300" height="375" alt="Love Your Haters t-shirt design, Navy colorway" loading="lazy">
     </a>
@@ -402,7 +404,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="love-your-haters">
+  <article class="card" data-category="love-your-haters" hidden>
     <a class="card-visual" href="assets/images/LoveYourHaters-AthleticHeather-blush-1200x1500.webp" data-thumb="assets/images/LoveYourHaters-AthleticHeather-blush-300x375.webp" data-title="Love Your Haters" data-label="Athletic Heather" aria-label="View Love Your Haters (Athletic Heather) larger">
       <img src="assets/images/LoveYourHaters-AthleticHeather-blush-300x375.webp" width="300" height="375" alt="Love Your Haters t-shirt design, Athletic Heather colorway" loading="lazy">
     </a>
@@ -412,7 +414,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="love-your-haters">
+  <article class="card" data-category="love-your-haters" hidden>
     <a class="card-visual" href="assets/images/LoveYourHaters-BlackAlt-coral-1200x1500.webp" data-thumb="assets/images/LoveYourHaters-BlackAlt-coral-300x375.webp" data-title="Love Your Haters" data-label="Black Alt" aria-label="View Love Your Haters (Black Alt) larger">
       <img src="assets/images/LoveYourHaters-BlackAlt-coral-300x375.webp" width="300" height="375" alt="Love Your Haters t-shirt design, Black Alt colorway" loading="lazy">
     </a>
@@ -422,7 +424,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="love-your-haters">
+  <article class="card" data-category="love-your-haters" hidden>
     <a class="card-visual" href="assets/images/LoveYourHaters-Black-sky-1200x1500.webp" data-thumb="assets/images/LoveYourHaters-Black-sky-300x375.webp" data-title="Love Your Haters" data-label="Black" aria-label="View Love Your Haters (Black) larger">
       <img src="assets/images/LoveYourHaters-Black-sky-300x375.webp" width="300" height="375" alt="Love Your Haters t-shirt design, Black colorway" loading="lazy">
     </a>
@@ -432,7 +434,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="one-nation-under-god">
+  <article class="card" data-category="one-nation-under-god" hidden>
     <a class="card-visual" href="assets/images/OneNationUnderGod-gray-cream-1200x1500.webp" data-thumb="assets/images/OneNationUnderGod-gray-cream-300x375.webp" data-title="One Nation Under God" data-label="Gray" aria-label="View One Nation Under God (Gray) larger">
       <img src="assets/images/OneNationUnderGod-gray-cream-300x375.webp" width="300" height="375" alt="One Nation Under God t-shirt design, Gray colorway" loading="lazy">
     </a>
@@ -442,7 +444,7 @@
     </div>
   </article>
 
-  <article class="card" data-category="one-nation-under-god">
+  <article class="card" data-category="one-nation-under-god" data-featured>
     <a class="card-visual" href="assets/images/OneNationUnderGod-blue-sand-1200x1500.webp" data-thumb="assets/images/OneNationUnderGod-blue-sand-300x375.webp" data-title="One Nation Under God" data-label="Blue" aria-label="View One Nation Under God (Blue) larger">
       <img src="assets/images/OneNationUnderGod-blue-sand-300x375.webp" width="300" height="375" alt="One Nation Under God t-shirt design, Blue colorway" loading="lazy">
     </a>
@@ -479,7 +481,8 @@
       btn.classList.add('active');
       const f = btn.dataset.filter;
       cards.forEach(card => {
-        card.hidden = f !== 'all' && card.dataset.category !== f;
+        card.hidden = f === 'featured' ? !('featured' in card.dataset)
+                    : f !== 'all' && card.dataset.category !== f;
       });
     });
   });
